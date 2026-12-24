@@ -1,0 +1,790 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f3">
+<title>Merry Christmas, My Hasgulla 🐧❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #e7adb5;
+  --rose: #c87886;
+  --gold: #bd9a60;
+  --cream: #fffaf6;
+  --text: #805f65;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #ffe2e5, transparent 50%),
+    linear-gradient(145deg, #fffaf6, #fff0ef, #fff8ed);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 1;
+  animation: fall linear forwards;
+  text-shadow: 0 0 6px rgba(200, 120, 134, 0.35);
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.burst-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 20px;
+  will-change: transform, opacity;
+  animation: burstOut 900ms cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes burstOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 2;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  min-height: 570px;
+  padding: 32px 23px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(201, 151, 145, 0.35);
+  border-radius: 27px;
+  box-shadow: 0 18px 50px rgba(174, 117, 122, 0.16);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: appear 0.45s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 20px;
+  background: #ead8d5;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.active {
+  width: 24px;
+  background: var(--rose);
+}
+
+.emoji {
+  font-size: 54px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+  font-weight: 600;
+}
+
+h1 {
+  color: #bd7180;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: #bd7180;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #866970;
+  margin-bottom: 19px;
+}
+
+button {
+  position: relative;
+  z-index: 5;
+  border: none;
+  border-radius: 40px;
+  padding: 13px 26px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #df9da7, #c87687);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(201, 111, 128, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(201, 111, 128, 0.3);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Gift box */
+.gift-area {
+  margin: 12px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-box {
+  position: relative;
+  z-index: 5;
+  font-size: 105px;
+  cursor: pointer;
+  display: inline-block;
+  animation: wobble 2s infinite;
+  filter: drop-shadow(0 9px 12px rgba(190, 130, 100, 0.2));
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+.gift-box:hover {
+  transform: scale(1.08);
+}
+
+.gift-box.opened {
+  animation: giftOpen 0.55s ease forwards;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes giftOpen {
+  0% { transform: scale(1) rotate(0); }
+  45% { transform: scale(1.38) rotate(-14deg); }
+  100% { transform: scale(0) rotate(22deg); opacity: 0; }
+}
+
+.tap-hint {
+  font-size: 12px;
+  color: #bc8d78;
+  margin-top: 6px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Photo reveal */
+.photo-reveal {
+  display: none;
+  width: 100%;
+  margin: 12px 0 18px;
+}
+
+.photo-reveal.show {
+  display: block;
+  animation: revealPhotos 0.65s ease;
+}
+
+@keyframes revealPhotos {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.photo-heading {
+  color: #c19a60;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  width: 100%;
+}
+
+.photo-card {
+  background: #fff;
+  padding: 5px 5px 9px;
+  border-radius: 11px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.09);
+  transform: rotate(-2deg);
+  min-width: 0;
+}
+
+.photo-card:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.photo-card:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  display: block;
+  border-radius: 7px;
+  background: #fff0ef;
+}
+
+.photo-card span {
+  display: block;
+  font-size: 10px;
+  color: #986d73;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+
+.gift-note {
+  font-size: 13px;
+  color: #986d73;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* SLIDE 5: BOW & ARROW HEART POP */
+.arrow-stage {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  margin: 10px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.big-heart {
+  font-size: 128px;
+  line-height: 1;
+  user-select: none;
+  filter: drop-shadow(0 12px 24px rgba(200, 110, 130, 0.35));
+  animation: heartBeat 1.25s ease-in-out infinite;
+  transition: transform 0.2s ease, opacity 0.25s ease;
+  z-index: 3;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.12); }
+}
+
+.big-heart.hit {
+  animation: heartPop 0.48s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.42); opacity: 1; }
+  100% { transform: scale(0.1); opacity: 0; }
+}
+
+.bow-btn {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: 62px;
+  background: transparent;
+  box-shadow: none;
+  padding: 6px;
+  margin: 0;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  transition: transform 0.18s ease;
+  z-index: 6;
+}
+
+.bow-btn:hover {
+  transform: rotate(-12deg) scale(1.12);
+  box-shadow: none;
+}
+
+.bow-btn:active {
+  transform: rotate(-26deg) scale(0.92);
+}
+
+.flying-arrow {
+  position: absolute;
+  left: 52px;
+  bottom: 42px;
+  font-size: 38px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transform: rotate(-38deg);
+}
+
+.flying-arrow.shoot {
+  animation: arrowFly 0.48s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes arrowFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-38deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(118px, -96px) rotate(-38deg) scale(1.15);
+  }
+}
+
+.arrow-label {
+  position: absolute;
+  left: 16px;
+  bottom: -4px;
+  font-size: 11px;
+  color: #bc8d78;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.footer {
+  color: #c39d97;
+  font-size: 11px;
+  margin-top: 17px;
+}
+
+@media (max-width: 380px) {
+  .slide { padding: 25px 15px; }
+  h1 { font-size: 25px; }
+  .photo-card img { height: 105px; }
+  .photo-card span { font-size: 9px; }
+  .big-heart { font-size: 110px; }
+  .bow-btn { font-size: 54px; }
+}
+</style>
+</head>
+<body>
+
+<main class="container">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" data-slide="0">
+    <div class="dots"></div>
+    <div class="emoji">🎄</div>
+    <div class="eyebrow">A little Christmas surprise</div>
+    <h1>Merry Christmas,<br>My Hasgulla 🐧❤️</h1>
+    <p>
+      Guess who's getting a little Christmas surprise?<br><br>
+      Well... someone very special.
+    </p>
+    <button type="button" class="btn-next">Open your surprise ✨</button>
+    <div class="footer">Made with love ❤️</div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-slide="1">
+    <div class="dots"></div>
+    <div class="emoji">❄️</div>
+    <div class="eyebrow">A little Christmas thought</div>
+    <h1>It's the most wonderful time...</h1>
+    <p>
+      Christmas is all about happiness, surprises and the people who make our days a little brighter.<br><br>
+      So I thought I'd make something a little different for you this year.<br><br>
+      Ready? 👀
+    </p>
+    <button type="button" class="btn-next">YESSS! 🎀</button>
+  </section>
+
+  <!-- SLIDE 3: HER PHOTOS -->
+  <section class="slide" data-slide="2">
+    <div class="dots"></div>
+    <div class="emoji">🎅🏻</div>
+    <div class="eyebrow">Dear Santa...</div>
+    <h1>Thank you for my gift! ❤️</h1>
+    <p>
+      I must have been really good this year...<br><br>
+      Because Santa sent me the most wonderful gift. And honestly? I couldn't have asked for anything better.
+    </p>
+    <h2>Look what Santa brought me! 🎁</h2>
+
+    <div class="gift-area" id="herGiftArea">
+      <div class="gift-box" id="herGift" data-who="her">🎁</div>
+      <div class="tap-hint" id="herHint">TAP TO OPEN YOUR GIFT 🎀</div>
+    </div>
+
+    <div class="photo-reveal" id="herPhotos">
+      <div class="photo-heading">Santa's special delivery ❤️</div>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img class="smart-img" data-name="her1" src="her1.jpeg" alt="Her photo 1">
+          <span>My favourite view ❤️</span>
+        </div>
+        <div class="photo-card">
+          <img class="smart-img" data-name="her2" src="her2.jpeg" alt="Her photo 2">
+          <span>That smile 🎀</span>
+        </div>
+        <div class="photo-card">
+          <img class="smart-img" data-name="her3" src="her3.jpeg" alt="Her photo 3">
+          <span>Simply adorable ✨</span>
+        </div>
+      </div>
+      <p class="gift-note">I guess Santa really knows what he's doing. 🥹</p>
+    </div>
+
+    <button type="button" class="btn-next">Wait... I have a gift for you too! 🎁</button>
+  </section>
+
+  <!-- SLIDE 4: YOUR PHOTOS -->
+  <section class="slide" data-slide="3">
+    <div class="dots"></div>
+    <div class="emoji">🎀</div>
+    <div class="eyebrow">Now it's my turn!</div>
+    <h1>A little gift from me to you ❤️</h1>
+    <p>
+      Santa was kind enough to give me such a wonderful gift.<br><br>
+      But I couldn't let Christmas pass without giving you something too. Sooo... here's your present!
+    </p>
+    <h2>Open your present! 🎁</h2>
+
+    <div class="gift-area" id="myGiftArea">
+      <div class="gift-box" id="myGift" data-who="my">🎁</div>
+      <div class="tap-hint" id="myHint">TAP TO OPEN YOUR GIFT 💗</div>
+    </div>
+
+    <div class="photo-reveal" id="myPhotos">
+      <div class="photo-heading">Special delivery, from me to you ❤️</div>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img class="smart-img" data-name="me1" src="me1.jpeg" alt="My photo 1">
+          <span>Your personal Santa 😂</span>
+        </div>
+        <div class="photo-card">
+          <img class="smart-img" data-name="me2" src="me2.jpeg" alt="My photo 2">
+          <span>A little something ❤️</span>
+        </div>
+        <div class="photo-card">
+          <img class="smart-img" data-name="me3" src="me3.jpeg" alt="My photo 3">
+          <span>Hope you like it! ✨</span>
+        </div>
+      </div>
+      <p class="gift-note">Don't worry, this gift doesn't need wrapping. 😂</p>
+    </div>
+
+    <button type="button" class="btn-next">One last thing... 💗</button>
+  </section>
+
+  <!-- SLIDE 5: BOW & ARROW TO POP THE HEART -->
+  <section class="slide" data-slide="4">
+    <div class="dots"></div>
+    <div class="eyebrow">Take aim...</div>
+    <h1>Shoot the heart! 💘</h1>
+    <p id="arrowStatus">Tap the bow in the corner to unlock your final message!</p>
+
+    <div class="arrow-stage">
+      <div class="big-heart" id="bigHeart">❤️</div>
+      <div class="flying-arrow" id="flyingArrow">➳</div>
+      <button type="button" class="bow-btn" id="bowBtn" aria-label="Shoot arrow">🏹</button>
+      <div class="arrow-label">TAP TO SHOOT</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: FINAL MESSAGE -->
+  <section class="slide" data-slide="5">
+    <div class="dots"></div>
+    <div class="emoji">🌟</div>
+    <div class="eyebrow">One last Christmas wish</div>
+    <h1>Merry Christmas, My Hasgulla 🐧! ❤️</h1>
+    <p>
+      I hope this little surprise made you smile.<br><br>
+      I just wanted to make something a little more personal than a simple Christmas text.<br><br>
+      Thank you for the laughs, the conversations and all those little moments.<br><br>
+      Here's to more smiles, more memories and more Christmases.<br><br>
+      <strong>With love,</strong><br>
+      Your favourite human (hopefully) ❤️
+    </p>
+    <div class="emoji">🎄💗🎀</div>
+    <button type="button" id="btnRestart">Experience it again ↻</button>
+    <div class="footer">A little Christmas creation, just for you.</div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  const EXTENSIONS = [".jpeg", ".jpg", ".jpg.jpeg", ".png", ".JPEG", ".JPG", ".PNG"];
+
+  document.querySelectorAll(".smart-img").forEach((img) => {
+    const baseName = img.dataset.name;
+    let tryIndex = 0;
+    img.addEventListener("error", () => {
+      tryIndex++;
+      if (tryIndex < EXTENSIONS.length) {
+        img.src = baseName + EXTENSIONS[tryIndex];
+      }
+    });
+  });
+
+  function spawnBurst(el, symbols, count = 20) {
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "burst-particle";
+      p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const dist = 70 + Math.random() * 120;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 20;
+      const rot = (Math.random() - 0.5) * 320;
+
+      p.style.left = cx + "px";
+      p.style.top = cy + "px";
+      p.style.setProperty("--dx", dx + "px");
+      p.style.setProperty("--dy", dy + "px");
+      p.style.setProperty("--rot", rot + "deg");
+      p.style.fontSize = (16 + Math.random() * 14) + "px";
+
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 950);
+    }
+  }
+
+  let current = 0;
+  let arrowShot = false;
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const opened = { her: false, my: false };
+
+  function render() {
+    slides.forEach((slide, index) => {
+      slide.classList.toggle("active", index === current);
+    });
+
+    document.querySelectorAll(".dots").forEach((dots) => {
+      dots.innerHTML = "";
+      slides.forEach((_, index) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (index === current ? " active" : "");
+        dots.appendChild(dot);
+      });
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  function goToNextSlide() {
+    if (current < slides.length - 1) {
+      current += 1;
+      render();
+    }
+  }
+
+  function openGift(who) {
+    if (!who || opened[who]) return;
+    opened[who] = true;
+
+    const gift = document.getElementById(who + "Gift");
+    const hint = document.getElementById(who + "Hint");
+    const area = document.getElementById(who + "GiftArea");
+    const photos = document.getElementById(who + "Photos");
+
+    if (gift) {
+      gift.classList.add("opened");
+      const symbols = who === "her"
+        ? ["❤️", "✨", "🎀", "💖", "🎉", "❄️"]
+        : ["💗", "✨", "😂", "🎁", "⭐", "🎉"];
+      spawnBurst(gift, symbols, 22);
+    }
+
+    if (hint) {
+      hint.textContent = who === "her"
+        ? "Your gift has been opened! ❤️"
+        : "Your present is here! 💗";
+    }
+
+    setTimeout(() => {
+      if (area) area.style.display = "none";
+      if (photos) photos.classList.add("show");
+    }, 520);
+  }
+
+  function shootArrow() {
+    if (arrowShot) return;
+    arrowShot = true;
+
+    const arrow = document.getElementById("flyingArrow");
+    const heart = document.getElementById("bigHeart");
+    const status = document.getElementById("arrowStatus");
+
+    if (status) status.textContent = "Bullseye! 💘";
+    if (arrow) arrow.classList.add("shoot");
+
+    setTimeout(() => {
+      if (heart) {
+        heart.classList.add("hit");
+        spawnBurst(heart, ["❤️", "💖", "💕", "✨", "💘", "🎉"], 28);
+      }
+    }, 420);
+
+    setTimeout(() => {
+      goToNextSlide();
+    }, 1150);
+  }
+
+  function restartExperience() {
+    current = 0;
+    arrowShot = false;
+    opened.her = false;
+    opened.my = false;
+
+    ["her", "my"].forEach((who) => {
+      const area = document.getElementById(who + "GiftArea");
+      const gift = document.getElementById(who + "Gift");
+      const photos = document.getElementById(who + "Photos");
+      if (area) area.style.display = "flex";
+      if (gift) gift.classList.remove("opened");
+      if (photos) photos.classList.remove("show");
+    });
+
+    const arrow = document.getElementById("flyingArrow");
+    const heart = document.getElementById("bigHeart");
+    const status = document.getElementById("arrowStatus");
+    if (arrow) arrow.classList.remove("shoot");
+    if (heart) heart.classList.remove("hit");
+    if (status) status.textContent = "Tap the bow in the corner to unlock your final message!";
+
+    const herHint = document.getElementById("herHint");
+    const myHint = document.getElementById("myHint");
+    if (herHint) herHint.textContent = "TAP TO OPEN YOUR GIFT 🎀";
+    if (myHint) myHint.textContent = "TAP TO OPEN YOUR GIFT 💗";
+
+    render();
+  }
+
+  document.querySelectorAll(".btn-next").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToNextSlide();
+    });
+  });
+
+  document.querySelectorAll(".gift-box").forEach((box) => {
+    box.addEventListener("click", () => {
+      openGift(box.dataset.who);
+    });
+  });
+
+  const bowBtn = document.getElementById("bowBtn");
+  if (bowBtn) {
+    bowBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      shootArrow();
+    });
+  }
+
+  const restartBtn = document.getElementById("btnRestart");
+  if (restartBtn) {
+    restartBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      restartExperience();
+    });
+  }
+
+  function makeSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    const symbols = ["❄", "❅", "✧", "•"];
+    snow.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 13) + "px";
+    const duration = 5 + Math.random() * 7;
+    snow.style.animationDuration = duration + "s";
+    document.body.appendChild(snow);
+    setTimeout(() => snow.remove(), duration * 1000);
+  }
+
+  setInterval(makeSnow, 350);
+  render();
+})();
+</script>
+
+</body>
+</html>
